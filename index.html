@@ -251,6 +251,54 @@
                     bgFlashUp: 0.03,
                     bgFlashDown: 0.01
                 }
+            },
+            {
+                imageSrc: 'sasukeuchiha.png',
+                nameEn: 'Sasuke Uchiha',
+                nameJp: 'うちはサスケ',
+                desc: 'The lone survivor of the Uchiha clan and a masterful shinobi. Wielding the Sharingan, the Rinnegan, and the devastating lightning jutsu, Chidori, he strikes with the ferocity of a thousand chirping birds.',
+                colors: {
+                    auraOuter: '0, 191, 255', // DeepSkyBlue
+                    auraMid: '135, 206, 250', // LightSkyBlue
+                    auraInner: '224, 255, 255', // LightCyan
+                    core: '255, 255, 255',      // White core
+                    crackle: '255, 255, 255', 
+                    gloom: '0, 100, 200',       
+                    trail: '0, 20, 50',
+                    textGlow: 'rgba(0, 191, 255, 0.5)',
+                    jpColor: '#00bfff'
+                },
+                style: {
+                    boltBase: 0.8,
+                    boltVariance: 0.2,
+                    boltSpeed: 1.5,
+                    bgFlashUp: 0.2,
+                    bgFlashDown: 0.04
+                }
+            },
+            {
+                imageSrc: 'ichigo.png',
+                nameEn: 'Ichigo Kurosaki',
+                nameJp: '黒崎 一護',
+                desc: 'A Substitute Soul Reaper possessing immense spiritual pressure. Wielding Zangetsu, his Getsuga Tensho unleashes a devastating wave of dense, crimson-black spiritual energy that cuts through anything.',
+                colors: {
+                    auraOuter: '220, 20, 60', // Crimson
+                    auraMid: '178, 34, 34',   // Firebrick red
+                    auraInner: '255, 0, 80',  // Sharp red/pink edge
+                    core: '0, 0, 0',          // Black core (Getsuga Tensho)
+                    crackle: '255, 100, 150', // Pinkish-red crackle
+                    gloom: '150, 10, 30',       
+                    trail: '15, 0, 0',
+                    textGlow: 'rgba(220, 20, 60, 0.5)',
+                    jpColor: '#dc143c'
+                },
+                style: {
+                    boltBase: 0.85,
+                    boltVariance: 0.15,
+                    boltSpeed: 0.8, // Faster, sharper pulsing than Haki, but not as chaotic as Chidori
+                    bgFlashUp: 0.1,
+                    bgFlashDown: 0.02
+                }
             }
         ];
         
@@ -484,11 +532,11 @@
             ctx.fillStyle = '#030000';
             ctx.fillRect(0, 0, width, height);
 
-            if (hakiImage.complete) {
+            if (hakiImage.complete && hakiImage.naturalWidth > 0 && hakiImage.naturalHeight > 0) {
                 ctx.save();
                 ctx.globalAlpha = (0.3 + (currentFlashOpacity * 0.7)) * slideTransitionProgress;
 
-                const imgRatio = hakiImage.width / hakiImage.height;
+                const imgRatio = hakiImage.naturalWidth / hakiImage.naturalHeight;
                 const canvasRatio = width / height;
                 let drawWidth, drawHeight;
 
